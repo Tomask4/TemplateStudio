@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Studio - HTML/CSS/JS Components</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2D3142;
+            --light: #F8F9FA;
+            --border: #E9ECEF;
+            --shadow: rgba(45, 49, 66, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 2px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Customizer Panel */
+        .customizer {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px var(--shadow);
+            margin: 2rem auto;
+            max-width: 1400px;
+        }
+
+        .customizer h2 {
+            font-family: var(--font-display);
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .control-group input[type="color"],
+        .control-group select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+
+        .control-group input[type="color"] {
+            height: 50px;
+            cursor: pointer;
+        }
+
+        .control-group select {
+            cursor: pointer;
+            background: white;
+        }
+
+        .control-group input:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Template Gallery */
+        .gallery {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .category {
+            margin-bottom: 3rem;
+        }
+
+        .category h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            border-left: 5px solid var(--primary);
+            padding-left: 1rem;
+        }
+
+        .templates {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(45, 49, 66, 0.15);
+        }
+
+        .template-preview {
+            background: var(--light);
+            padding: 2rem;
+            min-height: 200px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-info {
+            padding: 1.5rem;
+        }
+
+        .template-info h3 {
+            font-family: var(--font-display);
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .template-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .copy-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 1rem;
+            animation: slideUp 0.3s;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover { color: var(--primary); }
+
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Preview Components Styling */
+        .preview-navbar {
+            width: 100%;
+            background: var(--dark);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preview-sidebar {
+            width: 200px;
+            background: var(--dark);
+            color: white;
+            padding: 1.5rem 1rem;
+        }
+
+        .preview-form {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .preview-form input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .preview-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .preview-button {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .preview-alert {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .preview-modal-demo {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            max-width: 400px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #28a745;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            display: none;
+            animation: slideIn 0.3s;
+            z-index: 2000;
+        }
+
+        .toast.show { display: block; }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .templates { grid-template-columns: 1fr; }
+            .control-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>✨ Template Studio</h1>
+            <p>Customiseerbare HTML/CSS/JS componenten</p>
+        </div>
+    </header>
+
+    <div class="customizer">
+        <h2>🎨 Pas Je Thema Aan</h2>
+        <div class="control-grid">
+            <div class="control-group">
+                <label>Primaire Kleur</label>
+                <input type="color" id="primaryColor" value="#FF6B6B">
+            </div>
+            <div class="control-group">
+                <label>Secundaire Kleur</label>
+                <input type="color" id="secondaryColor" value="#4ECDC4">
+            </div>
+            <div class="control-group">
+                <label>Accent Kleur</label>
+                <input type="color" id="accentColor" value="#FFE66D">
+            </div>
+            <div class="control-group">
+                <label>Display Font</label>
+                <select id="displayFont">
+                    <option value="'Playfair Display', serif">Playfair Display</option>
+                    <option value="'Bebas Neue', cursive">Bebas Neue</option>
+                    <option value="'Abril Fatface', cursive">Abril Fatface</option>
+                    <option value="'Righteous', cursive">Righteous</option>
+                    <option value="'Fredoka One', cursive">Fredoka One</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Body Font</label>
+                <select id="bodyFont">
+                    <option value="'DM Sans', sans-serif">DM Sans</option>
+                    <option value="'Nunito', sans-serif">Nunito</option>
+                    <option value="'Poppins', sans-serif">Poppins</option>
+                    <option value="'Raleway', sans-serif">Raleway</option>
+                    <option value="'Karla', sans-serif">Karla</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Border Radius</label>
+                <select id="borderRadius">
+                    <option value="4px">Minimaal (4px)</option>
+                    <option value="8px">Klein (8px)</option>
+                    <option value="12px" selected>Medium (12px)</option>
+                    <option value="16px">Groot (16px)</option>
+                    <option value="24px">Extra Groot (24px)</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery">
+        <!-- Navigation Components -->
+        <div class="category">
+            <h2>Navigation</h2>
+            <div class="templates">
+                <div class="template-card" data-template="navbar1">
+                    <div class="template-preview">
+                        <div class="preview-navbar">
+                            <div style="font-weight: bold;">Logo</div>
+                            <div style="display: flex; gap: 1rem;">
+                                <span>Home</span>
+                                <span>Over</span>
+                                <span>Contact</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Horizontale Navbar</h3>
+                        <p>Responsive navigatiebalk met logo en menu items</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="navbar2">
+                    <div class="template-preview">
+                        <div class="preview-navbar" style="flex-direction: column; align-items: flex-start;">
+                            <div style="font-weight: bold; margin-bottom: 0.5rem;">Menu</div>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%;">
+                                <div>🏠 Dashboard</div>
+                                <div>📊 Analytics</div>
+                                <div>⚙️ Settings</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Verticale Navbar met Icons</h3>
+                        <p>Sidebar navigatie met emoji icons</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="navbar3">
+                    <div class="template-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="preview-navbar" style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                            <div style="font-weight: bold; color: white;">Glassmorphic</div>
+                            <div style="color: white;">Menu</div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Glassmorphic Navbar</h3>
+                        <p>Moderne navbar met blur effect</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Components -->
+        <div class="category">
+            <h2>Sidebars</h2>
+            <div class="templates">
+                <div class="template-card" data-template="sidebar1">
+                    <div class="template-preview">
+                        <div class="preview-sidebar">
+                            <div style="margin-bottom: 1rem; font-weight: bold;">Navigation</div>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <div>Home</div>
+                                <div>Products</div>
+                                <div>About</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Basic Sidebar</h3>
+                        <p>Simpele sidebar voor website navigatie</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="sidebar2">
+                    <div class="template-preview">
+                        <div class="preview-sidebar" style="background: linear-gradient(180deg, var(--primary), var(--secondary));">
+                            <div style="margin-bottom: 1rem; font-weight: bold;">Dashboard</div>
+                            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                                <div style="background: rgba(255,255,255,0.2); padding: 0.5rem; border-radius: 4px;">📊 Stats</div>
+                                <div style="padding: 0.5rem;">👥 Users</div>
+                                <div style="padding: 0.5rem;">⚙️ Settings</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Gradient Sidebar</h3>
+                        <p>Kleurrijke sidebar met highlight states</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="sidebar3">
+                    <div class="template-preview">
+                        <div style="width: 60px; background: var(--dark); padding: 1rem 0.5rem; display: flex; flex-direction: column; gap: 1rem; align-items: center; color: white;">
+                            <div>🏠</div>
+                            <div>📁</div>
+                            <div>⚡</div>
+                            <div>👤</div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Collapsed Icon Sidebar</h3>
+                        <p>Compacte sidebar met alleen icons</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Components -->
+        <div class="category">
+            <h2>Formulieren</h2>
+            <div class="templates">
+                <div class="template-card" data-template="form1">
+                    <div class="template-preview">
+                        <div class="preview-form">
+                            <input type="email" placeholder="Email">
+                            <input type="password" placeholder="Wachtwoord">
+                            <button class="preview-button" style="width: 100%;">Login</button>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Login Form</h3>
+                        <p>Basis login formulier met styling</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="form2">
+                    <div class="template-preview">
+                        <div class="preview-form">
+                            <input type="text" placeholder="Naam">
+                            <input type="email" placeholder="Email">
+                            <textarea placeholder="Bericht" style="width: 100%; padding: 0.75rem; border: 2px solid var(--border); border-radius: 8px; resize: vertical; min-height: 80px;"></textarea>
+                            <button class="preview-button" style="width: 100%;">Verstuur</button>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Contact Form</h3>
+                        <p>Contact formulier met textarea</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="form3">
+                    <div class="template-preview">
+                        <div style="max-width: 300px;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <input type="checkbox" id="check1" style="width: 20px; height: 20px;">
+                                <label for="check1">Optie 1</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <input type="radio" name="radio1" style="width: 20px; height: 20px;">
+                                <label>Radio A</label>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="radio" name="radio1" style="width: 20px; height: 20px;">
+                                <label>Radio B</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Checkbox & Radio Buttons</h3>
+                        <p>Gestylede checkboxes en radio buttons</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="category">
+            <h2>Cards & Containers</h2>
+            <div class="templates">
+                <div class="template-card" data-template="card1">
+                    <div class="template-preview">
+                        <div class="preview-card" style="max-width: 250px;">
+                            <div style="font-weight: bold; margin-bottom: 0.5rem;">Card Titel</div>
+                            <p style="font-size: 0.9rem; color: #666;">Dit is een basis card component met schaduw en afgeronde hoeken.</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Basic Card</h3>
+                        <p>Simpele content card</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="card2">
+                    <div class="template-preview">
+                        <div style="max-width: 250px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                            <div style="height: 100px; background: var(--gradient);"></div>
+                            <div style="padding: 1rem;">
+                                <h4 style="margin-bottom: 0.5rem;">Image Card</h4>
+                                <p style="font-size: 0.85rem; color: #666;">Card met afbeelding header</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Image Card</h3>
+                        <p>Card met image header sectie</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="card3">
+                    <div class="template-preview">
+                        <div style="max-width: 250px; background: var(--gradient); color: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                            <h3 style="margin-bottom: 0.5rem;">Gradient Card</h3>
+                            <p style="font-size: 0.9rem; opacity: 0.9;">Opvallende card met gradient achtergrond</p>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Gradient Card</h3>
+                        <p>Card met gradient achtergrond</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="category">
+            <h2>Buttons</h2>
+            <div class="templates">
+                <div class="template-card" data-template="button1">
+                    <div class="template-preview">
+                        <button class="preview-button">Primary Button</button>
+                    </div>
+                    <div class="template-info">
+                        <h3>Primary Button</h3>
+                        <p>Standaard actie knop</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="button2">
+                    <div class="template-preview">
+                        <button style="background: transparent; color: var(--primary); border: 2px solid var(--primary); padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 500;">Outline Button</button>
+                    </div>
+                    <div class="template-info">
+                        <h3>Outline Button</h3>
+                        <p>Button met alleen border</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="button3">
+                    <div class="template-preview">
+                        <button style="background: var(--gradient); color: white; border: none; padding: 0.75rem 2rem; border-radius: 25px; cursor: pointer; font-weight: 500; box-shadow: 0 4px 15px rgba(255,107,107,0.3);">Gradient Button</button>
+                    </div>
+                    <div class="template-info">
+                        <h3>Gradient Button</h3>
+                        <p>Button met gradient en schaduw</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="button4">
+                    <div class="template-preview">
+                        <button style="background: var(--dark); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+                            <span>⬇</span> Download
+                        </button>
+                    </div>
+                    <div class="template-info">
+                        <h3>Icon Button</h3>
+                        <p>Button met icon</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts & Notifications -->
+        <div class="category">
+            <h2>Alerts & Notificaties</h2>
+            <div class="templates">
+                <div class="template-card" data-template="alert1">
+                    <div class="template-preview">
+                        <div class="preview-alert" style="max-width: 300px;">
+                            ✓ Succesvol opgeslagen!
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Success Alert</h3>
+                        <p>Groene success melding</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="alert2">
+                    <div class="template-preview">
+                        <div style="background: #f8d7da; color: #721c24; padding: 1rem; border-radius: 8px; border-left: 4px solid #dc3545; max-width: 300px;">
+                            ⚠️ Er is een fout opgetreden!
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Error Alert</h3>
+                        <p>Rode error melding</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="alert3">
+                    <div class="template-preview">
+                        <div style="background: #d1ecf1; color: #0c5460; padding: 1rem; border-radius: 8px; border-left: 4px solid #17a2b8; max-width: 300px;">
+                            ℹ️ Nieuwe update beschikbaar
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Info Alert</h3>
+                        <p>Blauwe informatie melding</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="toast1">
+                    <div class="template-preview">
+                        <div style="background: #28a745; color: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); max-width: 250px;">
+                            <strong>Toast Melding</strong><br>
+                            <small>Dit is een toast notificatie</small>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Toast Notification</h3>
+                        <p>Pop-up notificatie (rechtsonder)</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div class="category">
+            <h2>Modals & Popups</h2>
+            <div class="templates">
+                <div class="template-card" data-template="modal1">
+                    <div class="template-preview">
+                        <div class="preview-modal-demo">
+                            <h3 style="margin-bottom: 1rem;">Modal Titel</h3>
+                            <p style="margin-bottom: 1rem; color: #666;">Dit is de modal content met een bericht.</p>
+                            <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                <button style="padding: 0.5rem 1rem; background: #ddd; border: none; border-radius: 4px; cursor: pointer;">Annuleer</button>
+                                <button style="padding: 0.5rem 1rem; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer;">Bevestig</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Centered Modal</h3>
+                        <p>Basis modal met overlay</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="modal2">
+                    <div class="template-preview">
+                        <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); max-width: 350px;">
+                            <div style="text-align: center; margin-bottom: 1rem;">
+                                <div style="width: 60px; height: 60px; background: var(--gradient); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">✓</div>
+                                <h3>Gelukt!</h3>
+                                <p style="color: #666; margin-top: 0.5rem;">Je actie is succesvol voltooid</p>
+                            </div>
+                            <button style="width: 100%; padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer;">OK</button>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Success Modal</h3>
+                        <p>Modal met success bericht</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="modal3">
+                    <div class="template-preview">
+                        <div style="position: relative; background: white; padding: 0; border-radius: 12px; overflow: hidden; max-width: 300px; box-shadow: 0 8px 30px rgba(0,0,0,0.2);">
+                            <div style="height: 120px; background: var(--gradient);"></div>
+                            <div style="padding: 1.5rem;">
+                                <h3 style="margin-bottom: 0.5rem;">Image Modal</h3>
+                                <p style="color: #666; font-size: 0.9rem;">Modal met image header</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Image Header Modal</h3>
+                        <p>Modal met afbeelding bovenaan</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading & Progress -->
+        <div class="category">
+            <h2>Loading & Progress</h2>
+            <div class="templates">
+                <div class="template-card" data-template="loading1">
+                    <div class="template-preview">
+                        <div style="width: 40px; height: 40px; border: 4px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Spinner</h3>
+                        <p>Draaiende loading indicator</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="loading2">
+                    <div class="template-preview">
+                        <div style="display: flex; gap: 0.5rem;">
+                            <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%; animation: bounce 1.4s ease-in-out infinite;"></div>
+                            <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%; animation: bounce 1.4s ease-in-out 0.2s infinite;"></div>
+                            <div style="width: 12px; height: 12px; background: var(--primary); border-radius: 50%; animation: bounce 1.4s ease-in-out 0.4s infinite;"></div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Dot Loader</h3>
+                        <p>Drie bouncing dots</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="progress1">
+                    <div class="template-preview">
+                        <div style="width: 200px;">
+                            <div style="background: var(--border); height: 8px; border-radius: 8px; overflow: hidden;">
+                                <div style="background: var(--gradient); height: 100%; width: 60%; transition: width 0.3s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Progress Bar</h3>
+                        <p>Horizontale progress indicator</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="skeleton1">
+                    <div class="template-preview">
+                        <div style="width: 200px;">
+                            <div style="height: 20px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 2s infinite; border-radius: 4px; margin-bottom: 0.5rem;"></div>
+                            <div style="height: 20px; width: 70%; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 2s infinite; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Skeleton Loader</h3>
+                        <p>Shimmer loading placeholder</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badges & Tags -->
+        <div class="category">
+            <h2>Badges & Tags</h2>
+            <div class="templates">
+                <div class="template-card" data-template="badge1">
+                    <div class="template-preview">
+                        <span style="background: var(--primary); color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem; font-weight: 500;">Nieuw</span>
+                    </div>
+                    <div class="template-info">
+                        <h3>Basic Badge</h3>
+                        <p>Simpele badge</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="badge2">
+                    <div class="template-preview">
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <span style="background: #e7f3ff; color: #0066cc; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.85rem;">JavaScript</span>
+                            <span style="background: #fff3e7; color: #cc6600; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.85rem;">HTML</span>
+                            <span style="background: #e7ffe7; color: #00cc00; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.85rem;">CSS</span>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Colored Tags</h3>
+                        <p>Kleurrijke tags voor categorieën</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="badge3">
+                    <div class="template-preview">
+                        <span style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--dark); color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem;">
+                            <span style="width: 8px; height: 8px; background: #00ff00; border-radius: 50%;"></span>
+                            Online
+                        </span>
+                    </div>
+                    <div class="template-info">
+                        <h3>Status Badge</h3>
+                        <p>Badge met status indicator</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tables -->
+        <div class="category">
+            <h2>Tabellen</h2>
+            <div class="templates">
+                <div class="template-card" data-template="table1">
+                    <div class="template-preview">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="background: var(--dark); color: white;">
+                                <tr>
+                                    <th style="padding: 0.75rem; text-align: left;">Naam</th>
+                                    <th style="padding: 0.75rem; text-align: left;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 0.75rem;">Item 1</td>
+                                    <td style="padding: 0.75rem;">Actief</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 0.75rem;">Item 2</td>
+                                    <td style="padding: 0.75rem;">Inactief</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="template-info">
+                        <h3>Basic Table</h3>
+                        <p>Simpele data tabel</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="table2">
+                    <div class="template-preview">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--light);">
+                                    <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid var(--primary);">Product</th>
+                                    <th style="padding: 0.75rem; text-align: left; border-bottom: 2px solid var(--primary);">Prijs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="background: white;">
+                                    <td style="padding: 0.75rem;">Product A</td>
+                                    <td style="padding: 0.75rem;">€10</td>
+                                </tr>
+                                <tr style="background: var(--light);">
+                                    <td style="padding: 0.75rem;">Product B</td>
+                                    <td style="padding: 0.75rem;">€20</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="template-info">
+                        <h3>Striped Table</h3>
+                        <p>Tabel met alternatieve rijen</p>
+                        <button class="copy-btn">Kopieer Code</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="codeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Code</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <pre id="codeContent"></pre>
+            <button class="copy-btn" onclick="copyCode()">Kopieer naar Clipboard</button>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Code gekopieerd! ✓</div>
+
+    <style>
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+
+    <script>
+        // Templates Code
+        const templates = {
+            navbar1: `<nav style="background: #2D3142; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center;">
+    <div style="font-weight: bold; font-size: 1.5rem;">Logo</div>
+    <div style="display: flex; gap: 2rem;">
+        <a href="#" style="color: white; text-decoration: none;">Home</a>
+        <a href="#" style="color: white; text-decoration: none;">Over</a>
+        <a href="#" style="color: white; text-decoration: none;">Contact</a>
+    </div>
+</nav>`,
+            
+            navbar2: `<nav style="width: 250px; background: #2D3142; color: white; padding: 2rem 1rem; min-height: 100vh;">
+    <div style="font-weight: bold; font-size: 1.5rem; margin-bottom: 2rem;">Menu</div>
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 8px; transition: background 0.3s;">🏠 Dashboard</a>
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 8px; transition: background 0.3s;">📊 Analytics</a>
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 8px; transition: background 0.3s;">⚙️ Settings</a>
+    </div>
+</nav>
+<style>
+nav a:hover { background: rgba(255, 255, 255, 0.1); }
+<\/style>`,
+
+            navbar3: `<nav style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.2);">
+    <div style="font-weight: bold; font-size: 1.5rem;">Glassmorphic</div>
+    <button style="background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.3); color: white; padding: 0.5rem 1.5rem; border-radius: 8px; cursor: pointer;">Menu</button>
+</nav>`,
+
+            sidebar1: `<aside style="width: 250px; background: #2D3142; color: white; padding: 2rem 1rem; min-height: 100vh;">
+    <h3 style="margin-bottom: 2rem; font-size: 1.25rem;">Navigation</h3>
+    <nav style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 6px; transition: all 0.3s;">Home</a>
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 6px; transition: all 0.3s;">Products</a>
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 6px; transition: all 0.3s;">About</a>
+    </nav>
+</aside>
+<style>
+aside a:hover { background: rgba(255, 255, 255, 0.1); }
+<\/style>`,
+
+            sidebar2: `<aside style="width: 250px; background: linear-gradient(180deg, #FF6B6B, #4ECDC4); color: white; padding: 2rem 1rem; min-height: 100vh;">
+    <h3 style="margin-bottom: 2rem;">Dashboard</h3>
+    <nav style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 6px; background: rgba(255,255,255,0.2);">📊 Stats</a>
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 6px;">👥 Users</a>
+        <a href="#" style="color: white; text-decoration: none; padding: 0.75rem; border-radius: 6px;">⚙️ Settings</a>
+    </nav>
+</aside>
+<style>
+aside a:hover { background: rgba(255, 255, 255, 0.2); }
+<\/style>`,
+
+            sidebar3: `<aside style="width: 70px; background: #2D3142; padding: 1.5rem 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+    <a href="#" style="font-size: 1.5rem; text-decoration: none; padding: 0.75rem; border-radius: 8px; transition: all 0.3s;">🏠</a>
+    <a href="#" style="font-size: 1.5rem; text-decoration: none; padding: 0.75rem; border-radius: 8px; transition: all 0.3s;">📁</a>
+    <a href="#" style="font-size: 1.5rem; text-decoration: none; padding: 0.75rem; border-radius: 8px; transition: all 0.3s;">⚡</a>
+    <a href="#" style="font-size: 1.5rem; text-decoration: none; padding: 0.75rem; border-radius: 8px; transition: all 0.3s;">👤</a>
+</aside>
+<style>
+aside a:hover { background: rgba(255, 255, 255, 0.1); }
+<\/style>`,
+
+            form1: `<form style="max-width: 400px; margin: 0 auto; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Login</h2>
+    <input type="email" placeholder="Email" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 2px solid #E9ECEF; border-radius: 8px; font-family: 'DM Sans', sans-serif;">
+    <input type="password" placeholder="Wachtwoord" style="width: 100%; padding: 0.75rem; margin-bottom: 1.5rem; border: 2px solid #E9ECEF; border-radius: 8px; font-family: 'DM Sans', sans-serif;">
+    <button type="submit" style="width: 100%; background: linear-gradient(135deg, #FF6B6B, #4ECDC4); color: white; border: none; padding: 0.75rem; border-radius: 8px; cursor: pointer; font-weight: 500; font-family: 'DM Sans', sans-serif;">Inloggen</button>
+</form>`,
+
+            form2: `<form style="max-width: 500px; margin: 0 auto; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+    <h2 style="margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Contact</h2>
+    <input type="text" placeholder="Naam" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 2px solid #E9ECEF; border-radius: 8px;">
+    <input type="email" placeholder="Email" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 2px solid #E9ECEF; border-radius: 8px;">
+    <textarea placeholder="Bericht" style="width: 100%; padding: 0.75rem; margin-bottom: 1.5rem; border: 2px solid #E9ECEF; border-radius: 8px; min-height: 120px; resize: vertical;"></textarea>
+    <button type="submit" style="width: 100%; background: #FF6B6B; color: white; border: none; padding: 0.75rem; border-radius: 8px; cursor: pointer; font-weight: 500;">Verstuur</button>
+</form>`,
+
+            form3: `<div style="max-width: 400px; padding: 2rem; background: white; border-radius: 12px;">
+    <h3 style="margin-bottom: 1.5rem;">Keuze Opties</h3>
+    
+    <div style="margin-bottom: 1.5rem;">
+        <label style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; cursor: pointer;">
+            <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+            <span>Nieuwsbrief ontvangen</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+            <input type="checkbox" style="width: 20px; height: 20px; cursor: pointer;">
+            <span>Voorwaarden accepteren</span>
+        </label>
+    </div>
+    
+    <div>
+        <p style="margin-bottom: 0.75rem; font-weight: 500;">Kies een optie:</p>
+        <label style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; cursor: pointer;">
+            <input type="radio" name="choice" style="width: 20px; height: 20px; cursor: pointer;">
+            <span>Optie A</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 0.75rem; cursor: pointer;">
+            <input type="radio" name="choice" style="width: 20px; height: 20px; cursor: pointer;">
+            <span>Optie B</span>
+        </label>
+    </div>
+</div>`,
+
+            card1: `<div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.1); max-width: 350px;">
+    <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 0.75rem;">Card Titel</h3>
+    <p style="color: #666; line-height: 1.6;">Dit is een basis card component met mooie schaduw en afgeronde hoeken. Perfect voor content weergave.</p>
+</div>`,
+
+            card2: `<div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); max-width: 350px;">
+    <div style="height: 150px; background: linear-gradient(135deg, #FF6B6B, #4ECDC4);"></div>
+    <div style="padding: 1.5rem;">
+        <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 0.5rem;">Image Card</h3>
+        <p style="color: #666; line-height: 1.6;">Card met een gradient image header sectie. Ideaal voor product showcases.</p>
+    </div>
+</div>`,
+
+            card3: `<div style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4); color: white; padding: 2rem; border-radius: 12px; box-shadow: 0 6px 25px rgba(255, 107, 107, 0.3); max-width: 350px;">
+    <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 0.75rem; font-size: 1.5rem;">Gradient Card</h3>
+    <p style="opacity: 0.95; line-height: 1.6;">Opvallende card met gradient achtergrond. Perfect voor belangrijke call-to-actions.</p>
+</div>`,
+
+            button1: `<button style="background: #FF6B6B; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 500; font-family: 'DM Sans', sans-serif; transition: all 0.3s;">
+    Primary Button
+</button>
+<style>
+button:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3); }
+<\/style>`,
+
+            button2: `<button style="background: transparent; color: #FF6B6B; border: 2px solid #FF6B6B; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 500; font-family: 'DM Sans', sans-serif; transition: all 0.3s;">
+    Outline Button
+</button>
+<style>
+button:hover { background: #FF6B6B; color: white; }
+<\/style>`,
+
+            button3: `<button style="background: linear-gradient(135deg, #FF6B6B, #4ECDC4); color: white; border: none; padding: 0.75rem 2rem; border-radius: 25px; cursor: pointer; font-weight: 500; font-family: 'DM Sans', sans-serif; box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3); transition: all 0.3s;">
+    Gradient Button
+</button>
+<style>
+button:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); }
+<\/style>`,
+
+            button4: `<button style="background: #2D3142; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'DM Sans', sans-serif; transition: all 0.3s;">
+    <span>⬇</span> Download
+</button>
+<style>
+button:hover { background: #3d415a; }
+<\/style>`,
+
+            alert1: `<div style="background: #d4edda; color: #155724; padding: 1rem 1.5rem; border-radius: 8px; border-left: 4px solid #28a745; display: flex; align-items: center; gap: 0.75rem;">
+    <span style="font-size: 1.25rem;">✓</span>
+    <span>Succesvol opgeslagen!</span>
+</div>`,
+
+            alert2: `<div style="background: #f8d7da; color: #721c24; padding: 1rem 1.5rem; border-radius: 8px; border-left: 4px solid #dc3545; display: flex; align-items: center; gap: 0.75rem;">
+    <span style="font-size: 1.25rem;">⚠️</span>
+    <span>Er is een fout opgetreden!</span>
+</div>`,
+
+            alert3: `<div style="background: #d1ecf1; color: #0c5460; padding: 1rem 1.5rem; border-radius: 8px; border-left: 4px solid #17a2b8; display: flex; align-items: center; gap: 0.75rem;">
+    <span style="font-size: 1.25rem;">ℹ️</span>
+    <span>Nieuwe update beschikbaar</span>
+</div>`,
+
+            toast1: `<div id="toast" style="position: fixed; bottom: 2rem; right: 2rem; background: #28a745; color: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); display: none; z-index: 1000;">
+    <strong style="display: block; margin-bottom: 0.25rem;">Toast Melding</strong>
+    <span style="font-size: 0.9rem;">Dit is een toast notificatie</span>
+</div>
+<button onclick="showToast()">Toon Toast</button>
+<script>
+function showToast() {
+    const toast = document.getElementById('toast');
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+}
+<\/script>`,
+
+            modal1: `<div id="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 500px; margin: 1rem;">
+        <h3 style="margin-bottom: 1rem; font-family: 'Playfair Display', serif;">Modal Titel</h3>
+        <p style="margin-bottom: 1.5rem; color: #666;">Dit is de modal content met een bericht voor de gebruiker.</p>
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+            <button onclick="closeModal()" style="padding: 0.5rem 1rem; background: #ddd; border: none; border-radius: 8px; cursor: pointer;">Annuleer</button>
+            <button onclick="closeModal()" style="padding: 0.5rem 1rem; background: #FF6B6B; color: white; border: none; border-radius: 8px; cursor: pointer;">Bevestig</button>
+        </div>
+    </div>
+</div>
+<button onclick="openModal()">Open Modal</button>
+<script>
+function openModal() { document.getElementById('modal').style.display = 'flex'; }
+function closeModal() { document.getElementById('modal').style.display = 'none'; }
+<\/script>`,
+
+            modal2: `<div id="successModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; padding: 2rem; border-radius: 12px; max-width: 400px; text-align: center;">
+        <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #FF6B6B, #4ECDC4); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">✓</div>
+        <h3 style="margin-bottom: 0.5rem; font-family: 'Playfair Display', serif;">Gelukt!</h3>
+        <p style="color: #666; margin-bottom: 1.5rem;">Je actie is succesvol voltooid</p>
+        <button onclick="closeSuccessModal()" style="width: 100%; padding: 0.75rem; background: #FF6B6B; color: white; border: none; border-radius: 8px; cursor: pointer;">OK</button>
+    </div>
+</div>
+<button onclick="openSuccessModal()">Toon Success</button>
+<script>
+function openSuccessModal() { document.getElementById('successModal').style.display = 'flex'; }
+function closeSuccessModal() { document.getElementById('successModal').style.display = 'none'; }
+<\/script>`,
+
+            modal3: `<div id="imageModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 12px; overflow: hidden; max-width: 450px;">
+        <div style="height: 200px; background: linear-gradient(135deg, #FF6B6B, #4ECDC4);"></div>
+        <div style="padding: 2rem;">
+            <h3 style="margin-bottom: 0.75rem; font-family: 'Playfair Display', serif;">Image Modal</h3>
+            <p style="color: #666; margin-bottom: 1.5rem;">Modal met een mooie image header sectie.</p>
+            <button onclick="closeImageModal()" style="width: 100%; padding: 0.75rem; background: #2D3142; color: white; border: none; border-radius: 8px; cursor: pointer;">Sluiten</button>
+        </div>
+    </div>
+</div>
+<button onclick="openImageModal()">Open Image Modal</button>
+<script>
+function openImageModal() { document.getElementById('imageModal').style.display = 'flex'; }
+function closeImageModal() { document.getElementById('imageModal').style.display = 'none'; }
+<\/script>`,
+
+            loading1: `<div style="width: 50px; height: 50px; border: 5px solid #E9ECEF; border-top-color: #FF6B6B; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+<style>
+@keyframes spin { to { transform: rotate(360deg); } }
+<\/style>`,
+
+            loading2: `<div style="display: flex; gap: 0.5rem; align-items: center;">
+    <div style="width: 12px; height: 12px; background: #FF6B6B; border-radius: 50%; animation: bounce 1.4s ease-in-out infinite;"></div>
+    <div style="width: 12px; height: 12px; background: #FF6B6B; border-radius: 50%; animation: bounce 1.4s ease-in-out 0.2s infinite;"></div>
+    <div style="width: 12px; height: 12px; background: #FF6B6B; border-radius: 50%; animation: bounce 1.4s ease-in-out 0.4s infinite;"></div>
+</div>
+<style>
+@keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-12px); }
+}
+<\/style>`,
+
+            progress1: `<div style="max-width: 400px;">
+    <div style="background: #E9ECEF; height: 10px; border-radius: 10px; overflow: hidden;">
+        <div id="progressBar" style="background: linear-gradient(90deg, #FF6B6B, #4ECDC4); height: 100%; width: 0%; transition: width 0.3s;"></div>
+    </div>
+    <p style="margin-top: 0.5rem; text-align: center; font-size: 0.9rem;">Progress: <span id="progressText">0%</span></p>
+</div>
+<script>
+let progress = 0;
+const interval = setInterval(() => {
+    progress += 10;
+    document.getElementById('progressBar').style.width = progress + '%';
+    document.getElementById('progressText').textContent = progress + '%';
+    if (progress >= 100) clearInterval(interval);
+}, 500);
+<\/script>`,
+
+            skeleton1: `<div style="max-width: 300px;">
+    <div style="height: 20px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 2s infinite; border-radius: 4px; margin-bottom: 0.75rem;"></div>
+    <div style="height: 20px; width: 80%; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 2s infinite; border-radius: 4px; margin-bottom: 0.75rem;"></div>
+    <div style="height: 20px; width: 60%; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 2s infinite; border-radius: 4px;"></div>
+</div>
+<style>
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+<\/style>`,
+
+            badge1: `<span style="background: #FF6B6B; color: white; padding: 0.35rem 0.85rem; border-radius: 15px; font-size: 0.85rem; font-weight: 500; display: inline-block;">Nieuw</span>`,
+
+            badge2: `<div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+    <span style="background: #e7f3ff; color: #0066cc; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500;">JavaScript</span>
+    <span style="background: #fff3e7; color: #cc6600; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500;">HTML</span>
+    <span style="background: #e7ffe7; color: #00aa00; padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500;">CSS</span>
+</div>`,
+
+            badge3: `<span style="display: inline-flex; align-items: center; gap: 0.5rem; background: #2D3142; color: white; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500;">
+    <span style="width: 10px; height: 10px; background: #00ff00; border-radius: 50%; animation: pulse 2s infinite;"></span>
+    Online
+</span>
+<style>
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+<\/style>`,
+
+            table1: `<table style="width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,0.1);">
+    <thead style="background: #2D3142; color: white;">
+        <tr>
+            <th style="padding: 1rem; text-align: left;">Naam</th>
+            <th style="padding: 1rem; text-align: left;">Email</th>
+            <th style="padding: 1rem; text-align: left;">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr style="border-bottom: 1px solid #E9ECEF;">
+            <td style="padding: 1rem;">Jan Jansen</td>
+            <td style="padding: 1rem;">jan@example.com</td>
+            <td style="padding: 1rem;"><span style="background: #d4edda; color: #155724; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">Actief</span></td>
+        </tr>
+        <tr style="border-bottom: 1px solid #E9ECEF;">
+            <td style="padding: 1rem;">Piet Pietersen</td>
+            <td style="padding: 1rem;">piet@example.com</td>
+            <td style="padding: 1rem;"><span style="background: #f8d7da; color: #721c24; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">Inactief</span></td>
+        </tr>
+    </tbody>
+</table>`,
+
+            table2: `<table style="width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,0.1);">
+    <thead>
+        <tr style="background: #F8F9FA;">
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #FF6B6B; font-weight: 600;">Product</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #FF6B6B; font-weight: 600;">Prijs</th>
+            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #FF6B6B; font-weight: 600;">Voorraad</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr style="background: white;">
+            <td style="padding: 1rem;">Product A</td>
+            <td style="padding: 1rem;">€29,99</td>
+            <td style="padding: 1rem;">50</td>
+        </tr>
+        <tr style="background: #F8F9FA;">
+            <td style="padding: 1rem;">Product B</td>
+            <td style="padding: 1rem;">€49,99</td>
+            <td style="padding: 1rem;">23</td>
+        </tr>
+        <tr style="background: white;">
+            <td style="padding: 1rem;">Product C</td>
+            <td style="padding: 1rem;">€19,99</td>
+            <td style="padding: 1rem;">100</td>
+        </tr>
+    </tbody>
+</table>`
+        };
+
+        // Customization
+        document.getElementById('primaryColor').addEventListener('input', (e) => {
+            document.documentElement.style.setProperty('--primary', e.target.value);
+        });
+        document.getElementById('secondaryColor').addEventListener('input', (e) => {
+            document.documentElement.style.setProperty('--secondary', e.target.value);
+        });
+        document.getElementById('accentColor').addEventListener('input', (e) => {
+            document.documentElement.style.setProperty('--accent', e.target.value);
+        });
+        document.getElementById('displayFont').addEventListener('change', (e) => {
+            document.documentElement.style.setProperty('--font-display', e.target.value);
+        });
+        document.getElementById('bodyFont').addEventListener('change', (e) => {
+            document.documentElement.style.setProperty('--font-body', e.target.value);
+        });
+        document.getElementById('borderRadius').addEventListener('change', (e) => {
+            document.documentElement.style.setProperty('--radius', e.target.value);
+        });
+
+        // Template cards
+        document.querySelectorAll('.template-card').forEach(card => {
+            card.querySelector('.copy-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                const templateId = card.dataset.template;
+                const code = templates[templateId];
+                showModal(card.querySelector('h3').textContent, code);
+            });
+        });
+
+        // Modal
+        const modal = document.getElementById('codeModal');
+        const closeBtn = document.querySelector('.close-modal');
+
+        function getCustomizedCode(code) {
+            // Get current CSS variable values
+            const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+            const secondary = getComputedStyle(document.documentElement).getPropertyValue('--secondary').trim();
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+            const dark = getComputedStyle(document.documentElement).getPropertyValue('--dark').trim();
+            const light = getComputedStyle(document.documentElement).getPropertyValue('--light').trim();
+            const border = getComputedStyle(document.documentElement).getPropertyValue('--border').trim();
+            const radius = getComputedStyle(document.documentElement).getPropertyValue('--radius').trim();
+            const fontDisplay = getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim();
+            const fontBody = getComputedStyle(document.documentElement).getPropertyValue('--font-body').trim();
+            
+            // Replace hardcoded values with current theme values
+            let customized = code;
+            customized = customized.replace(/#FF6B6B/g, primary);
+            customized = customized.replace(/#4ECDC4/g, secondary);
+            customized = customized.replace(/#FFE66D/g, accent);
+            customized = customized.replace(/#2D3142/g, dark);
+            customized = customized.replace(/#F8F9FA/g, light);
+            customized = customized.replace(/#E9ECEF/g, border);
+            customized = customized.replace(/12px(?! )/g, radius);
+            customized = customized.replace(/'Playfair Display', serif/g, fontDisplay);
+            customized = customized.replace(/'DM Sans', sans-serif/g, fontBody);
+            
+            // Replace gradient
+            customized = customized.replace(/linear-gradient\(135deg, #FF6B6B, #4ECDC4\)/g, 
+                `linear-gradient(135deg, ${primary}, ${secondary})`);
+            customized = customized.replace(/linear-gradient\(180deg, #FF6B6B, #4ECDC4\)/g, 
+                `linear-gradient(180deg, ${primary}, ${secondary})`);
+            customized = customized.replace(/linear-gradient\(90deg, #FF6B6B, #4ECDC4\)/g, 
+                `linear-gradient(90deg, ${primary}, ${secondary})`);
+            
+            return customized;
+        }
+
+        function showModal(title, code) {
+            document.getElementById('modalTitle').textContent = title;
+            const customizedCode = getCustomizedCode(code);
+            document.getElementById('codeContent').textContent = customizedCode;
+            modal.classList.add('active');
+        }
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Copy code
+        function copyCode() {
+            const code = document.getElementById('codeContent').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showToast();
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load additional fonts
+        const link = document.createElement('link');
+        link.href = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Abril+Fatface&family=Righteous&family=Fredoka+One&family=Nunito:wght@400;500;700&family=Poppins:wght@400;500;700&family=Raleway:wght@400;500;700&family=Karla:wght@400;500;700&display=swap';
+        link.rel = 'stylesheet';
+        document.head.appendChild(link);
+    </script>
+</body>
+</html>
